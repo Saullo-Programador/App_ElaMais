@@ -21,9 +21,12 @@ fun CoupleSharingScreen(
     onBack: () -> Unit
 ) {
     Scaffold(
-        modifier = Modifier.background(MaterialTheme.colorScheme.background),
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             CenterAlignedTopAppBar(
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                ),
                 title = {
                     Text(
                         "Compartilhamento do Casal",

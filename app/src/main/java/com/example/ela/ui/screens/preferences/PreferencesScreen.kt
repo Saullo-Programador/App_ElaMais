@@ -31,36 +31,38 @@ fun PreferencesScreen(
 ) {
     val prefState by preferencesViewModel.state.collectAsState()
 
-    ElaTheme {
-        Scaffold(
-            topBar = {
-                CenterAlignedTopAppBar(
-                    title = { Text("Preferências", fontWeight = FontWeight.Bold) },
-                    navigationIcon = {
-                        IconButton(
-                            onClick = onBack,
-                            colors = IconButtonDefaults.iconButtonColors(
-                                containerColor = Color.Transparent
-                            )
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
-                                contentDescription = "Voltar",
-                                tint = MaterialTheme.colorScheme.onBackground,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            CenterAlignedTopAppBar(
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                ),
+                title = { Text("Preferências", fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    IconButton(
+                        onClick = onBack,
+                        colors = IconButtonDefaults.iconButtonColors(
+                            containerColor = Color.Transparent
+                        )
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
+                            contentDescription = "Voltar",
+                            tint = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
-                )
-            }
-        ) { padding ->
-            PreferencesContent(
-                preferences = prefState.preferences,
-                onSavePreferences = { preferencesViewModel.save(it) },
-                onBack = onBack,
-                modifier = Modifier.padding(padding)
+                }
             )
         }
+    ) { padding ->
+        PreferencesContent(
+            preferences = prefState.preferences,
+            onSavePreferences = { preferencesViewModel.save(it) },
+            onBack = onBack,
+            modifier = Modifier.padding(padding)
+        )
     }
 }
 

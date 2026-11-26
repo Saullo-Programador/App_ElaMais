@@ -1,17 +1,24 @@
 package com.example.ela.ui.screens.cycle
 
 import android.util.Log
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -20,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.ela.domain.model.Cycle
 import com.example.ela.ui.components.ButtonComponent
-import com.example.ela.ui.components.ErrorView
+import com.example.ela.ui.components.ElaSurfaceCard
 import com.example.ela.ui.components.InputComponent
 import com.example.ela.ui.components.LoadingView
 import com.example.ela.ui.theme.ElaTheme
@@ -32,7 +39,8 @@ import java.util.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CycleScreen(
-    viewModel: CycleViewModel = hiltViewModel()
+    viewModel: CycleViewModel = hiltViewModel(),
+    onOpenHistory: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -54,15 +62,27 @@ fun CycleScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(
-                        "Configurar Ciclo",
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
+            ) {
+                Text(
+                    text = "Configurar Ciclo",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = "Personalize seu ciclo para previsões mais precisas",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { padding ->
@@ -71,7 +91,8 @@ fun CycleScreen(
                 state = state,
                 onSave = { cycle ->
                     viewModel.saveCycle(cycle)
-                }
+                },
+                onOpenHistory = onOpenHistory
             )
             if (state.isSaving) {
                 LoadingView()
@@ -84,7 +105,8 @@ fun CycleScreen(
 @Composable
 fun CycleContent(
     state: CycleUiState,
-    onSave: (Cycle) -> Unit
+    onSave: (Cycle) -> Unit,
+    onOpenHistory: () -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
     var cycleLength by remember { mutableStateOf(state.cycle?.cycleLength?.toString() ?: "28") }
@@ -113,86 +135,84 @@ fun CycleContent(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(16.dp)
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(
-            text = "Personalize seu ciclo para previsões mais precisas",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // Ciclo Length
-
-        InputComponent(
-            value = cycleLength,
-            onValueChange = { cycleLength = it.filter { char -> char.isDigit() } },
-            label = "Duração do ciclo (dias)",
-            placeholder = "28",
-            supportingText = "Geralmente entre 21-35 dias",
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Period Length
-        InputComponent(
-            value = periodLength,
-            onValueChange = { periodLength = it.filter { char -> char.isDigit() } },
-            label = "Duração da menstruação (dias)",
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        // Resumo visual rápido em dois cards blush
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            supportingText = "Geralmente entre 2-7 dias"
-        )
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            CycleStatPill(
+                label = "Duração do ciclo",
+                value = "${cycleLength.ifBlank { "28" }} dias",
+                modifier = Modifier.weight(1f)
+            )
+            CycleStatPill(
+                label = "Menstruação",
+                value = "${periodLength.ifBlank { "5" }} dias",
+                modifier = Modifier.weight(1f)
+            )
+        }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        // Formulário principal em card branco suave
+        ElaSurfaceCard(cornerRadius = 24.dp) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                InputComponent(
+                    value = cycleLength,
+                    onValueChange = { cycleLength = it.filter { char -> char.isDigit() } },
+                    label = "Duração do ciclo (dias)",
+                    placeholder = "28",
+                    supportingText = "Geralmente entre 21-35 dias",
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                )
 
-        // Last Period Start Date
-        InputComponent(
-            value = dateFormatter.format(Date(lastPeriodStart)),
-            onValueChange = { input ->
-                val numberOnly = input.filter { it.isDigit() }
+                InputComponent(
+                    value = periodLength,
+                    onValueChange = { periodLength = it.filter { char -> char.isDigit() } },
+                    label = "Duração da menstruação (dias)",
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth(),
+                    supportingText = "Geralmente entre 2-7 dias"
+                )
 
-                val limited = numberOnly.take(8)
+                InputComponent(
+                    value = dateFormatter.format(Date(lastPeriodStart)),
+                    onValueChange = { input ->
+                        val numberOnly = input.filter { it.isDigit() }
+                        val limited = numberOnly.take(8)
 
-                dateText = when{
-                    limited.length <= 2 -> {
-                        limited
-                    }
-                    limited.length <= 4 -> {
-                        "${limited.substring(0,2)}/${limited.substring(2)}"
-                    }
-                    else -> {
-                        "${limited.substring(0,2)}/"+
-                        "${limited.substring(2,4)}/"+
-                        limited.substring(4)
-                    }
-                }
-                if (dateText.length == 10){
-                    try{
-                        val date = dateFormatter.parse(dateText)
-                        if (date!=null){
-                            lastPeriodStart = date.time
+                        dateText = when {
+                            limited.length <= 2 -> limited
+                            limited.length <= 4 -> "${limited.substring(0, 2)}/${limited.substring(2)}"
+                            else -> "${limited.substring(0, 2)}/${limited.substring(2, 4)}/${limited.substring(4)}"
                         }
-                    }catch (e: Exception){
-                        //Data inválida, mantém o texto digitado
-                        Log.e("ERRO_DATA", "Data inválida, mantém o texto digitado: $e")
-                    }
-                }
-            },
-            label = "Início da última menstruação",
-            placeholder = "dd/MM/yyyy",
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Number
-            ),
-            modifier = Modifier.fillMaxWidth(),
-            trailingIcon = Icons.Default.DateRange,
-            trailingIconDescription = "Selecionar data",
-            onTrailingIconClick = { showDatePicker = true }
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
+                        if (dateText.length == 10) {
+                            try {
+                                val date = dateFormatter.parse(dateText)
+                                if (date != null) {
+                                    lastPeriodStart = date.time
+                                }
+                            } catch (e: Exception) {
+                                Log.e("ERRO_DATA", "Data inválida, mantém o texto digitado: $e")
+                            }
+                        }
+                    },
+                    label = "Início da última menstruação",
+                    placeholder = "dd/MM/yyyy",
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth(),
+                    trailingIcon = Icons.Default.DateRange,
+                    trailingIconDescription = "Selecionar data",
+                    onTrailingIconClick = { showDatePicker = true }
+                )
+            }
+        }
 
         ButtonComponent(
             onClick = {
@@ -207,17 +227,70 @@ fun CycleContent(
                 )
                 onSave(cycle)
             },
-            shape = MaterialTheme.shapes.medium,
+            shape = RoundedCornerShape(18.dp),
             text = "Salvar Configurações",
             textColor = Color.White,
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary
             ),
-
             modifier = Modifier
                 .height(56.dp)
                 .fillMaxWidth()
         )
+
+        // Atalho para Histórico de Ciclos
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOpenHistory),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            ),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.History,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Histórico de Ciclos",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = "Veja e gerencie os seus ciclos registrados",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Default.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
     }
 
     if (showDatePicker) {
@@ -227,8 +300,8 @@ fun CycleContent(
 
         DatePickerDialog(
             colors = DatePickerDefaults.colors(
-                containerColor = MaterialTheme.colorScheme.background,
-                titleContentColor = MaterialTheme.colorScheme.background
+                containerColor = MaterialTheme.colorScheme.surface,
+                titleContentColor = MaterialTheme.colorScheme.onSurface
             ),
             onDismissRequest = {
                 showDatePicker = false
@@ -240,7 +313,6 @@ fun CycleContent(
                             lastPeriodStart = selectedDate
                             dateText = dateFormatter.format(Date(selectedDate))
                         }
-
                         showDatePicker = false
                     }
                 ) {
@@ -260,8 +332,43 @@ fun CycleContent(
             DatePicker(
                 state = datePickerState,
                 colors = DatePickerDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.background
+                    containerColor = MaterialTheme.colorScheme.surface
                 )
+            )
+        }
+    }
+}
+
+@Composable
+private fun CycleStatPill(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp)
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -279,9 +386,11 @@ fun CycleScreenPreview() {
 @Composable
 fun CycleContentPreview() {
     ElaTheme {
-        CycleContent(
-            state = CycleUiState(),
-            onSave = {}
-        )
+        Surface(color = MaterialTheme.colorScheme.background) {
+            CycleContent(
+                state = CycleUiState(),
+                onSave = {}
+            )
+        }
     }
 }
