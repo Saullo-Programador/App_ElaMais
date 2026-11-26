@@ -9,7 +9,10 @@ data class CycleInfo(
     val isFertileWindow: Boolean,
     val isPms: Boolean,
     val suggestions: List<String>,
-    val hasData: Boolean
+    val hasData: Boolean,
+    val currentDayOfCycle: Int = 1,
+    val totalCycleDays: Int = 28,
+    val nextPeriodDateMillis: Long? = null
 ) {
 
     companion object {

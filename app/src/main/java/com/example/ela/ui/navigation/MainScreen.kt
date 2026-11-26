@@ -120,6 +120,24 @@ fun MainScreen() {
                             launchSingleTop = true
                             restoreState = true
                         }
+                    },
+                    onOpenSettings = {
+                        navController.navigate(Screen.Settings.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onOpenCycleConfig = {
+                        navController.navigate(Screen.Cycle.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
             }
@@ -148,7 +166,11 @@ fun MainScreen() {
 
             // 📅 CICLO
             composable(Screen.Cycle.route) {
-                CycleScreen()
+                CycleScreen(
+                    onOpenHistory = {
+                        navController.navigate(Screen.CycleHistory.route)
+                    }
+                )
             }
 
             // 🔔 REMINDER

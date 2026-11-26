@@ -13,115 +13,108 @@ import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
     // Principal
-    primary = Rose600,
-    onPrimary = Rose900,
+    primary = Color(0xFFF472B6),
+    onPrimary = Color(0xFF3A0B20),
 
     // Container da cor principal
-    primaryContainer = Rose700,
-    onPrimaryContainer = Rose100,
+    primaryContainer = Color(0xFF5C1838),
+    onPrimaryContainer = BlushCard,
 
     // Secundária
-    secondary = Lavender600,
-    onSecondary = Color.White,
-    secondaryContainer = Lavender100,
-    onSecondaryContainer = Lavender900,
+    secondary = Color(0xFFC084FC),
+    onSecondary = Color(0xFF2E104E),
+    secondaryContainer = Color(0xFF3B245A),
+    onSecondaryContainer = LavenderSoft,
 
     // Terciária
-    tertiary = Coral300,
-    onTertiary = Coral900,
-    tertiaryContainer = Coral700,
-    onTertiaryContainer = Coral100,
+    tertiary = Amber300,
+    onTertiary = Amber900,
+    tertiaryContainer = Color(0xFF593808),
+    onTertiaryContainer = Amber100,
 
     // Fundo geral do aplicativo
     background = WarmGray900,
-    onBackground = WarmGray100,
+    onBackground = Color(0xFFFAF0F4),
 
     // Superfícies / Cards
     surface = WarmGray800,
-    onSurface = WarmGray100,
+    onSurface = Color(0xFFFAF0F4),
 
-    // IMPORTANTE:
-    // não usar Rose100 aqui
-    surfaceVariant = WarmGray700,
-    onSurfaceVariant = WarmGray300,
+    surfaceVariant = Color(0xFF33202B),
+    onSurfaceVariant = Color(0xFFD1B8C4),
 
     // Erros
-    error = Rose500,
-    onError = WarmGray50,
-    errorContainer = Rose900,
-    onErrorContainer = Rose100,
+    error = Color(0xFFFB7185),
+    onError = Color(0xFF3A0B20),
+    errorContainer = Color(0xFF6B1830),
+    onErrorContainer = BlushCard,
 
     // Bordas
-    outline = WarmGray500,
-    outlineVariant = WarmGray700,
+    outline = Color(0xFF6E4E5E),
+    outlineVariant = Color(0xFF472E3B),
 
     // Superfície inversa
-    inverseSurface = WarmGray100,
+    inverseSurface = Color(0xFFFAF0F4),
     inverseOnSurface = WarmGray900,
 
     // Cor principal inversa
-    inversePrimary = Rose400,
+    inversePrimary = BerryPrimary,
 
-    // Evita tonalização rosa nas superfícies
-    surfaceTint = Rose300,
-
+    surfaceTint = Color(0xFFF472B6),
     scrim = WarmGray900
 )
+
 private val LightColorScheme = lightColorScheme(
     // Principal
-    primary = Rose600,
+    primary = BerryPrimary,
     onPrimary = Color.White,
 
     // Container da cor principal
-    primaryContainer = Rose100,
-    onPrimaryContainer = Rose900,
+    primaryContainer = BlushCard,
+    onPrimaryContainer = PlumInk,
 
     // Secundária
-    secondary = Lavender600,
+    secondary = LavenderAccent,
     onSecondary = Color.White,
-    secondaryContainer = Lavender100,
+    secondaryContainer = LavenderSoft,
     onSecondaryContainer = Lavender900,
 
     // Terciária
-    tertiary = Coral500,
+    tertiary = Amber500,
     onTertiary = Color.White,
-    tertiaryContainer = Coral100,
-    onTertiaryContainer = Coral900,
+    tertiaryContainer = Amber100,
+    onTertiaryContainer = Amber900,
 
     // Fundo geral do aplicativo
-    background = Color.White,
-    onBackground = WarmGray900,
+    background = BlushBg,
+    onBackground = PlumInk,
 
     // Superfícies / Cards
     surface = Color.White,
-    onSurface = WarmGray900,
+    onSurface = PlumInk,
 
-    // IMPORTANTE:
-    // não usar Rose100 aqui
-    surfaceVariant = WarmGray100,
-    onSurfaceVariant = WarmGray700,
+    surfaceVariant = BlushCardSoft,
+    onSurfaceVariant = PlumMuted,
 
     // Erros
-    error = Rose600,
+    error = Color(0xFFD92D58),
     onError = Color.White,
-    errorContainer = Rose100,
-    onErrorContainer = Rose900,
+    errorContainer = BlushCard,
+    onErrorContainer = PlumInk,
 
     // Bordas
-    outline = WarmGray400,
-    outlineVariant = WarmGray200,
+    outline = Color(0xFFD6B4C4),
+    outlineVariant = BlushBorder,
 
     // Superfície inversa
-    inverseSurface = WarmGray800,
-    inverseOnSurface = WarmGray50,
+    inverseSurface = PlumInk,
+    inverseOnSurface = BlushBg,
 
     // Cor principal inversa
     inversePrimary = Rose300,
 
-    // Evita tonalização rosa nas superfícies
-    surfaceTint = Rose600,
-
-    scrim = WarmGray900
+    surfaceTint = BerryPrimary,
+    scrim = PlumInk
 )
 
 @Composable

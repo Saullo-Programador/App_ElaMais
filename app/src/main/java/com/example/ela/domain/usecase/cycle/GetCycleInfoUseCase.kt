@@ -74,7 +74,10 @@ class GetCycleInfoUseCase @Inject constructor() {
             isFertileWindow = isFertile,
             isPms = isPms,
             suggestions = getSuggestions(phase),
-            hasData = true
+            hasData = true,
+            currentDayOfCycle = (currentDay + 1).coerceIn(1, totalCycleLength),
+            totalCycleDays = totalCycleLength,
+            nextPeriodDateMillis = today + TimeUnit.DAYS.toMillis(daysUntilNext.toLong())
         )
     }
 
@@ -159,16 +162,21 @@ class GetCycleInfoUseCase @Inject constructor() {
             (totalCycleLength - 5) - currentDay
         } else 0
 
+        val daysUntilNext = (totalCycleLength - currentDay).coerceAtLeast(0)
+
         return CycleInfo(
             currentPhase = phase,
-            daysUntilNextPeriod = (totalCycleLength - currentDay).coerceAtLeast(0),
+            daysUntilNextPeriod = daysUntilNext,
             daysRemainingInPhase = daysRemainingInPhase,
             daysUntilFertileWindow = daysUntilFertile,
             daysUntilPms = daysUntilPms,
             isFertileWindow = isFertile,
             isPms = isPms,
             suggestions = getSuggestions(phase),
-            hasData = true
+            hasData = true,
+            currentDayOfCycle = (currentDay + 1).coerceIn(1, totalCycleLength),
+            totalCycleDays = totalCycleLength,
+            nextPeriodDateMillis = today + TimeUnit.DAYS.toMillis(daysUntilNext.toLong())
         )
     }
 

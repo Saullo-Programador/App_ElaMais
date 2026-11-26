@@ -70,8 +70,12 @@ fun ManageCareScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             CenterAlignedTopAppBar(
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                ),
                 title = { Text("Gerenciar Cuidados", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(

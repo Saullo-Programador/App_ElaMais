@@ -1,9 +1,13 @@
 package com.example.ela.ui.screens.settings
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
@@ -13,6 +17,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -40,32 +46,32 @@ fun SettingsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
             ) {
                 Text(
                     text = "Configurações",
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
 
-                Spacer(
-                    modifier = Modifier.height(4.dp)
-                )
+                Spacer(modifier = Modifier.height(2.dp))
 
                 Text(
                     text = "Personalize sua experiência no Ela+",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-
             }
         }
-    ){ innerPadding ->
+    ) { innerPadding ->
         SettingsContent(
             modifier = Modifier.padding(innerPadding),
             uiState = uiState,
@@ -279,19 +285,11 @@ fun SettingsContent(
                     // Frequência
 
                     ListItem(
-
-                        leadingContent = {
-
-                            Icon(
-                                Icons.Default.Repeat,
-                                contentDescription = null
-                            )
-                        },
-
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        leadingContent = { SettingsIconBadge(Icons.Default.Repeat) },
                         headlineContent = {
-                            Text("Frequência diária")
+                            Text("Frequência diária", fontWeight = FontWeight.Medium)
                         },
-
                         supportingContent = {
                             Text("Quantas vezes ser notificada no dia")
                         },
@@ -568,29 +566,26 @@ fun SettingsSection(
     title: String,
     content: @Composable ColumnScope.() -> Unit
 ) {
-
     Column {
-
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 4.dp)
         )
 
-        Spacer(
-            modifier = Modifier.height(8.dp)
-        )
-
+        Spacer(modifier = Modifier.height(8.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-
-            elevation = CardDefaults.cardElevation(
-                defaultElevation = 1.dp
-            )
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            ),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
         ) {
-
             Column {
                 content()
             }
@@ -598,6 +593,23 @@ fun SettingsSection(
     }
 }
 
+@Composable
+private fun SettingsIconBadge(icon: ImageVector) {
+    Box(
+        modifier = Modifier
+            .size(38.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.primaryContainer),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
 
 // ======================================================
 // SWITCH ITEM
@@ -611,27 +623,16 @@ fun SettingSwitchItem(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
-
     ListItem(
-
-        leadingContent = {
-
-            Icon(
-                icon,
-                contentDescription = null
-            )
-        },
-
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        leadingContent = { SettingsIconBadge(icon) },
         headlineContent = {
-            Text(title)
+            Text(title, fontWeight = FontWeight.Medium)
         },
-
         supportingContent = {
             Text(description)
         },
-
         trailingContent = {
-
             Switch(
                 checked = checked,
                 onCheckedChange = onCheckedChange
@@ -639,7 +640,6 @@ fun SettingSwitchItem(
         }
     )
 }
-
 
 // ======================================================
 // TIME ITEM
@@ -652,54 +652,39 @@ fun SettingTimeItem(
     time: String,
     onTimeSelected: (String) -> Unit
 ) {
-
     var showTimePicker by remember {
         mutableStateOf(false)
     }
 
-
     ListItem(
-
-        leadingContent = {
-
-            Icon(
-                icon,
-                contentDescription = null
-            )
-        },
-
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        leadingContent = { SettingsIconBadge(icon) },
         headlineContent = {
-            Text(title)
+            Text(title, fontWeight = FontWeight.Medium)
         },
-
         trailingContent = {
-
-            TextButton(
-                onClick = {
-                    showTimePicker = true
-                }
+            Surface(
+                onClick = { showTimePicker = true },
+                shape = RoundedCornerShape(50),
+                color = MaterialTheme.colorScheme.primaryContainer
             ) {
-
-                Text(time)
+                Text(
+                    text = time,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                )
             }
         }
     )
 
-
     if (showTimePicker) {
-
         TimePickerDialog(
-
             initialTime = time,
-
-            onDismiss = {
-                showTimePicker = false
-            },
-
+            onDismiss = { showTimePicker = false },
             onTimeSelected = { selectedTime ->
-
                 onTimeSelected(selectedTime)
-
                 showTimePicker = false
             }
         )
@@ -803,34 +788,21 @@ fun SettingClickableItem(
     description: String,
     onClick: () -> Unit = {}
 ) {
-
     ListItem(
-
-        modifier = Modifier.clickable(
-            onClick = onClick
-        ),
-
-        leadingContent = {
-
-            Icon(
-                icon,
-                contentDescription = null
-            )
-        },
-
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        modifier = Modifier.clickable(onClick = onClick),
+        leadingContent = { SettingsIconBadge(icon) },
         headlineContent = {
-            Text(title)
+            Text(title, fontWeight = FontWeight.Medium)
         },
-
         supportingContent = {
             Text(description)
         },
-
         trailingContent = {
-
             Icon(
                 Icons.Default.ChevronRight,
-                contentDescription = null
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     )

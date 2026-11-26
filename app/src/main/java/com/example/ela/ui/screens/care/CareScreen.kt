@@ -2,7 +2,9 @@ package com.example.ela.ui.screens.care
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,11 +13,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.ela.domain.model.CareAction
 import com.example.ela.domain.model.CyclePhase
+import com.example.ela.ui.components.ElaSurfaceCard
 import com.example.ela.ui.components.ErrorView
 import com.example.ela.ui.components.InputComponent
 import com.example.ela.ui.components.LoadingView
@@ -66,7 +69,9 @@ fun CareScreenContent(
     onToggle: (CareAction) -> Unit,
     onSave: (CareAction) -> Unit
 ) {
-    Scaffold { padding ->
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background
+    ) { padding ->
         Box(modifier = Modifier.padding(padding)) {
             when {
                 state.isLoading -> LoadingView()
@@ -92,88 +97,216 @@ fun CareContent(
 ) {
     val phaseColor = getPhaseColor(phase)
     val gradientColors = listOf(
-        phaseColor.copy(alpha = 0.8f),
-        phaseColor.copy(alpha = 0.4f)
+        phaseColor.copy(alpha = 0.90f),
+        MaterialTheme.colorScheme.primary.copy(alpha = 0.78f)
     )
 
     var showAddDialog by remember { mutableStateOf(false) }
 
-    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            // Header com gradiente
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(
-                        brush = Brush.verticalGradient(gradientColors)
-                    )
-                    .padding(24.dp)
-            ) {
-                Column {
-                    val phaseEmoji = when (phase) {
-                        CyclePhase.MENSTRUAL -> "🩸"
-                        CyclePhase.FOLLICULAR -> "🌱"
-                        CyclePhase.OVULATION -> "💕"
-                        CyclePhase.LUTEAL -> "🌙"
-                        CyclePhase.TPM -> "😅"
-                        null -> "✨"
-                    }
-
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding(),
+            contentPadding = PaddingValues(
+                start = 20.dp,
+                end = 20.dp,
+                top = 12.dp,
+                bottom = 96.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item {
+                Column(modifier = Modifier.padding(bottom = 4.dp)) {
                     Text(
-                        text = "$phaseEmoji ${getPhaseTitle(phase)}",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold
+                        text = "Cuidados",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
+                    Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = getPhaseDescription(phase),
+                        text = "Rotina personalizada para sua fase atual",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.9f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+            }
 
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // Progresso
-                    val completedCount = actions.count { it.isCompleted }
-                    val totalCount = actions.size
-                    val progress = if (totalCount > 0) completedCount.toFloat() / totalCount else 0f
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
+            item {
+                // Hero Card com gradiente suave da fase
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(24.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(brush = Brush.linearGradient(gradientColors))
+                            .padding(20.dp)
                     ) {
-                        LinearProgressIndicator(
-                            progress = { progress },
-                            modifier = Modifier.weight(1f),
-                            color = Color.White,
-                            trackColor = Color.White.copy(alpha = 0.3f),
-                            gapSize = 0.dp,
-                            drawStopIndicator = {}
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = "$completedCount/$totalCount",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = Color.White
-                        )
+                        Column {
+                            val phaseEmoji = when (phase) {
+                                CyclePhase.MENSTRUAL -> "🩸"
+                                CyclePhase.FOLLICULAR -> "🌱"
+                                CyclePhase.OVULATION -> "💕"
+                                CyclePhase.LUTEAL -> "🌙"
+                                CyclePhase.TPM -> "😅"
+                                null -> "✨"
+                            }
+
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = Color.White.copy(alpha = 0.22f)
+                            ) {
+                                Text(
+                                    text = "$phaseEmoji Fase Atual",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color.White,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                                )
+                            }
+
+                            Spacer(modifier = Modifier.height(10.dp))
+
+                            Text(
+                                text = getPhaseTitle(phase),
+                                style = MaterialTheme.typography.headlineSmall,
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold
+                            )
+
+                            Spacer(modifier = Modifier.height(6.dp))
+
+                            Text(
+                                text = getPhaseDescription(phase),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White.copy(alpha = 0.92f)
+                            )
+
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            val completedCount = actions.count { it.isCompleted }
+                            val totalCount = actions.size
+                            val progress = if (totalCount > 0) completedCount.toFloat() / totalCount else 0f
+
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                LinearProgressIndicator(
+                                    progress = { progress },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(8.dp)
+                                        .clip(RoundedCornerShape(50)),
+                                    color = Color.White,
+                                    trackColor = Color.White.copy(alpha = 0.30f),
+                                    gapSize = 0.dp,
+                                    drawStopIndicator = {}
+                                )
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Surface(
+                                    shape = RoundedCornerShape(50),
+                                    color = Color.White.copy(alpha = 0.22f)
+                                ) {
+                                    Text(
+                                        text = "$completedCount/$totalCount",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
 
-            // Lista de ações
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 88.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+            if (actions.isEmpty()) {
+                item {
+                    ElaSurfaceCard(cornerRadius = 20.dp) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "Nenhum cuidado para esta fase",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = "Toque no + para adicionar seu primeiro cuidado personalizado.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            } else {
                 items(actions) { action ->
                     CareItem(
                         action = action,
                         phaseColor = phaseColor,
                         onToggle = { onToggle(action) }
                     )
+                }
+            }
+
+            item {
+                // Card "Dica extra" inspirado na tela Cuidados de referência
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                    ),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surface),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Lightbulb,
+                                contentDescription = null,
+                                tint = Amber500,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Dica extra",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = getExtraTip(phase),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -183,12 +316,14 @@ fun CareContent(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(16.dp),
-            containerColor = phaseColor,
+            shape = CircleShape,
+            containerColor = MaterialTheme.colorScheme.primary,
             contentColor = Color.White
         ) {
             Icon(Icons.Default.Add, contentDescription = "Adicionar novos Cuidados")
         }
     }
+
     if (showAddDialog) {
         AddCareDialog(
             onDismiss = { showAddDialog = false },
@@ -206,7 +341,6 @@ fun AddCareDialog(
     onDismiss: () -> Unit,
     onSave: (CareAction) -> Unit
 ) {
-
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var selectedPhase by remember { mutableStateOf(CyclePhase.MENSTRUAL) }
@@ -214,8 +348,14 @@ fun AddCareDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.background,
-        title = { Text("Novo Cuidados") },
+        containerColor = MaterialTheme.colorScheme.surface,
+        title = {
+            Text(
+                "Novo Cuidados",
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState())
@@ -249,7 +389,7 @@ fun AddCareDialog(
                         label = "Fase do ciclo",
                         trailingIcon = Icons.Default.ArrowDropDown,
                         trailingIconDescription = "Selecionar fase",
-                        onTrailingIconClick = { expanded = expanded },
+                        onTrailingIconClick = { expanded = !expanded },
                         modifier = Modifier
                             .menuAnchor(
                                 type = ExposedDropdownMenuAnchorType.PrimaryNotEditable,
@@ -273,7 +413,6 @@ fun AddCareDialog(
                         }
                     }
                 }
-
             }
         },
         confirmButton = {
@@ -292,7 +431,7 @@ fun AddCareDialog(
                     }
                 }
             ) {
-                Text("Salvar")
+                Text("Salvar", fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -311,39 +450,49 @@ fun CareItem(
 ) {
     val backgroundColor by animateColorAsState(
         targetValue = if (action.isCompleted)
-            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f)
         else
             MaterialTheme.colorScheme.surface,
         label = "background"
     )
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onToggle() },
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = backgroundColor),
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (action.isCompleted) {
+                phaseColor.copy(alpha = 0.25f)
+            } else {
+                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+            }
+        ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = if (action.isCompleted) 0.dp else 4.dp
+            defaultElevation = if (action.isCompleted) 0.dp else 2.dp
         )
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    color = backgroundColor
-                )
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Checkbox customizado
             Box(
                 modifier = Modifier
                     .size(32.dp)
                     .clip(CircleShape)
                     .background(
                         if (action.isCompleted) phaseColor
-                        else MaterialTheme.colorScheme.surfaceVariant
+                        else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
                     )
-                    .clickable { onToggle() },
+                    .border(
+                        width = if (action.isCompleted) 0.dp else 1.5.dp,
+                        color = if (action.isCompleted) Color.Transparent else phaseColor.copy(alpha = 0.5f),
+                        shape = CircleShape
+                    ),
                 contentAlignment = Alignment.Center
             ) {
                 if (action.isCompleted) {
@@ -351,32 +500,32 @@ fun CareItem(
                         imageVector = Icons.Default.Check,
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(14.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = action.title,
                     style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Medium,
+                    fontWeight = FontWeight.SemiBold,
                     textDecoration = if (action.isCompleted) TextDecoration.LineThrough else null,
                     color = if (action.isCompleted)
-                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
                     else
                         MaterialTheme.colorScheme.onSurface
                 )
 
-                action.description.let {
-                    Spacer(modifier = Modifier.height(4.dp))
+                if (action.description.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text = it,
+                        text = action.description,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(
-                            alpha = if (action.isCompleted) 0.4f else 0.8f
+                            alpha = if (action.isCompleted) 0.45f else 0.85f
                         ),
                         textDecoration = if (action.isCompleted) TextDecoration.LineThrough else null
                     )
@@ -407,6 +556,17 @@ fun getPhaseDescription(phase: CyclePhase?): String {
         CyclePhase.LUTEAL -> "Fase de integração. Organize e planeje."
         CyclePhase.TPM -> "Seja gentil com você mesma. Cuide do seu bem-estar."
         null -> "Complete as ações para cuidar de você"
+    }
+}
+
+private fun getExtraTip(phase: CyclePhase?): String {
+    return when (phase) {
+        CyclePhase.MENSTRUAL -> "Bolsas térmicas e chás mornos ajudam a aliviar desconfortos."
+        CyclePhase.FOLLICULAR -> "Aproveite a disposição para experimentar novas atividades!"
+        CyclePhase.OVULATION -> "Mantenha-se hidratada e valorize momentos de conexão."
+        CyclePhase.LUTEAL -> "Exercícios leves ajudam a reduzir o estresse e melhorar o sono!"
+        CyclePhase.TPM -> "Reserve um momento de pausa só para você hoje."
+        null -> "Exercícios leves ajudam a reduzir o estresse!"
     }
 }
 
