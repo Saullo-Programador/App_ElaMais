@@ -18,17 +18,36 @@ import androidx.compose.ui.graphics.Color
 import com.example.ela.ui.theme.Rose200
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.ela.R
 import com.example.ela.ui.navigation.Screen
 import com.example.ela.ui.screens.auth.LoginViewModel
+import com.example.ela.ui.theme.ElaTheme
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun SplashScreen(
     navController: NavController,
     authViewModel: LoginViewModel = hiltViewModel()
+) {
+    val isAuthenticated = authViewModel.isUserAuthenticated()
+    SplashScreenContent(
+        isAuthenticated = isAuthenticated,
+        onNavigate = { isAuth ->
+            val destination = if (isAuth) Screen.Home.route else Screen.Login.route
+            navController.navigate(destination) {
+                popUpTo(Screen.Splash.route) { inclusive = true }
+            }
+        }
+    )
+}
+
+@Composable
+fun SplashScreenContent(
+    isAuthenticated: Boolean,
+    onNavigate: (Boolean) -> Unit
 ) {
     var logoStep by remember { mutableIntStateOf(0) } // 0: logo1, 1: logo2
 
@@ -55,12 +74,7 @@ fun SplashScreen(
         kotlinx.coroutines.delay(1500.milliseconds)
 
         // Step 3: Navigate to appropriate screen
-        val isAuthenticated = authViewModel.isUserAuthenticated()
-        val destination = if (isAuthenticated) Screen.Home.route else Screen.Login.route
-
-        navController.navigate(destination) {
-            popUpTo(Screen.Splash.route) { inclusive = true }
-        }
+        onNavigate(isAuthenticated)
     }
 
     val isDarkTheme = isSystemInDarkTheme()
@@ -106,5 +120,16 @@ fun SplashScreen(
                 )
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SplashScreenPreview() {
+    ElaTheme {
+        SplashScreenContent(
+            isAuthenticated = false,
+            onNavigate = {}
+        )
     }
 }

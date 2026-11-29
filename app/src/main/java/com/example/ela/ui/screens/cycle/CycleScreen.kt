@@ -379,7 +379,13 @@ private fun CycleStatPill(
 @Composable
 fun CycleScreenPreview() {
     ElaTheme {
-        CycleScreen()
+        Surface(color = MaterialTheme.colorScheme.background) {
+            CycleContent(
+                state = CycleUiState(),
+                onSave = {},
+                onOpenHistory = {}
+            )
+        }
     }
 }
 
