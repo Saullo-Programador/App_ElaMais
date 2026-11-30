@@ -1,5 +1,6 @@
 package com.example.ela.ui.screens.auth
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -18,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -31,7 +33,7 @@ import androidx.navigation.NavController
 import com.example.ela.ui.components.ButtonComponent
 import com.example.ela.ui.components.InputComponent
 import com.example.ela.ui.theme.ElaTheme
-
+import com.example.ela.R
 @Composable
 fun SignUpScreen(
     navController: NavController,
@@ -90,18 +92,17 @@ fun SignUpScreenContent(
             verticalArrangement = Arrangement.Center
         ) {
             // Branding Icon
-            Icon(
-                imageVector = Icons.Default.Favorite,
+            Image(
+                painter = painterResource(R.drawable.logo_ela_mais),
                 contentDescription = "Logo",
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(80.dp)
+                modifier = Modifier.size(120.dp)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // Greeting
             Text(
-                text = "Crie sua conta no ElaMais",
+                text = "Crie sua conta no Ela+",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -213,6 +214,18 @@ fun SignUpScreenContent(
 @Composable
 fun SignUpPreview() {
     ElaTheme {
+        SignUpScreenContent(
+            uiState = AuthUiState.Idle,
+            onLogin = {},
+            onSignup = { _, _ -> }
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SignUpPreviewDark() {
+    ElaTheme(darkTheme = true) {
         SignUpScreenContent(
             uiState = AuthUiState.Idle,
             onLogin = {},

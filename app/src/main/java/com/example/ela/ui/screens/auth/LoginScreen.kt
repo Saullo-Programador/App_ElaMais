@@ -1,5 +1,7 @@
 package com.example.ela.ui.screens.auth
 
+import android.content.res.Configuration
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -128,18 +130,17 @@ fun LoginScreenContent(
             verticalArrangement = Arrangement.Center
         ) {
             // Branding Icon
-            Icon(
-                imageVector = Icons.Default.Favorite,
+            Image(
+                painter = painterResource(R.drawable.logo_ela_mais),
                 contentDescription = "Logo",
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(80.dp)
+                modifier = Modifier.size(120.dp)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // Greeting
             Text(
-                text = "Bem-vinda ao ElaMais",
+                text = "Bem-vinda ao Ela+",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -308,6 +309,23 @@ fun LoginScreenContent(
 @Composable
 fun LoginPreview() {
     ElaTheme {
+        LoginScreenContent(
+            uiState = AuthUiState.Idle,
+            onLogin = { _, _ -> },
+            onGoogleLogin = { _ -> },
+            onSignup = { },
+            onForgotPassword = { }
+        )
+    }
+}
+
+@Preview(
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun LoginPreviewDark() {
+    ElaTheme(darkTheme = true) {
         LoginScreenContent(
             uiState = AuthUiState.Idle,
             onLogin = { _, _ -> },
