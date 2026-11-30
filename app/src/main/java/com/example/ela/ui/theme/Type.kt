@@ -18,7 +18,22 @@ val AgravePro = FontFamily(
     Font(R.font.agrave_pro_extra_light, FontWeight.ExtraLight),
 )
 
-val AppTypography = Typography(
+// Base do Material 3: mantém tamanhos, alturas e espaçamentos padrão,
+// alterando apenas a família tipográfica.
+private val MaterialTypography = Typography()
+
+private fun TextStyle.withAgravePro(): TextStyle = copy(fontFamily = AgravePro)
+
+val AppTypography = MaterialTypography.copy(
+    displayLarge = MaterialTypography.displayLarge.withAgravePro(),
+    displayMedium = MaterialTypography.displayMedium.withAgravePro(),
+    displaySmall = MaterialTypography.displaySmall.withAgravePro(),
+    headlineLarge = MaterialTypography.headlineLarge.withAgravePro(),
+    headlineMedium = TextStyle(fontFamily = AgravePro, fontSize = 28.sp, fontWeight = FontWeight.Bold),
+    headlineSmall = MaterialTypography.headlineSmall.withAgravePro(),
+    titleLarge = MaterialTypography.titleLarge.withAgravePro(),
+    titleMedium = MaterialTypography.titleMedium.withAgravePro(),
+    titleSmall = MaterialTypography.titleSmall.withAgravePro(),
     bodyLarge = TextStyle(
         fontFamily = AgravePro,
         fontWeight = FontWeight.Normal,
@@ -26,5 +41,9 @@ val AppTypography = Typography(
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     ),
-    headlineMedium = TextStyle(fontFamily = AgravePro, fontSize = 28.sp, fontWeight = FontWeight.Bold),
+    bodyMedium = MaterialTypography.bodyMedium.withAgravePro(),
+    bodySmall = MaterialTypography.bodySmall.withAgravePro(),
+    labelLarge = MaterialTypography.labelLarge.withAgravePro(),
+    labelMedium = MaterialTypography.labelMedium.withAgravePro(),
+    labelSmall = MaterialTypography.labelSmall.withAgravePro(),
 )

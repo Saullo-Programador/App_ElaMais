@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -575,7 +574,7 @@ fun AddReminderModal(
                 text = if (isSpecialDate) "Nova Data Especial" else "Novo Lembrete",
                 textAlign = TextAlign.Center,
                 fontSize = 22.sp,
-                style = TextStyle(fontWeight = FontWeight.Bold)
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
             )
 
             Row(
@@ -620,7 +619,7 @@ fun AddReminderModal(
 
                     Text(
                         text = "Tipo",
-                        style = TextStyle(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         fontSize = 18.sp,
                         modifier = Modifier.padding(vertical = 4.dp)
                     )
