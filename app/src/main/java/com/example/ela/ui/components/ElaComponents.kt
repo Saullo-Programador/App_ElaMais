@@ -220,7 +220,7 @@ fun CyclePhaseTimeline(
                         text = "TPM ativa",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
-                        color = TpmColor,
+                        color = phaseOnSurfaceColor(CyclePhase.TPM),
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }

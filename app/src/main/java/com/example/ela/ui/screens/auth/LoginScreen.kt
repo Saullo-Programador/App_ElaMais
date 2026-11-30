@@ -203,7 +203,6 @@ fun LoginScreenContent(
             // Login Button
             ButtonComponent(
                 text = "Entrar",
-                textColor = Color.White,
                 loading = uiState is AuthUiState.Loading,
                 onClick = {
                     onLogin(email, password)

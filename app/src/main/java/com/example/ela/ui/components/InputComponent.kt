@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.ela.ui.theme.ElaTheme
 
 @Composable
 fun InputComponent(
@@ -93,20 +94,22 @@ fun InputComponent(
 @Preview(showBackground = true, name = "Estados do Input")
 @Composable
 fun InputPreview() {
-    Column (Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        InputComponent(
-            value = "",
-            onValueChange = {},
-            label = "E-mail",
-            placeholder = "exemplo@email.com",
-            leadingIcon = androidx.compose.material.icons.Icons.Default.Email
-        )
-        InputComponent(
-            value = "Senha incorreta",
-            onValueChange = {},
-            label = "Senha",
-            isError = true,
-            errorMessage = "A senha deve ter 6 caracteres"
-        )
+    ElaTheme {
+        Column (Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            InputComponent(
+                value = "",
+                onValueChange = {},
+                label = "E-mail",
+                placeholder = "exemplo@email.com",
+                leadingIcon = androidx.compose.material.icons.Icons.Default.Email
+            )
+            InputComponent(
+                value = "Senha incorreta",
+                onValueChange = {},
+                label = "Senha",
+                isError = true,
+                errorMessage = "A senha deve ter 6 caracteres"
+            )
+        }
     }
 }

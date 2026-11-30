@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ela.domain.model.CyclePhase
 import com.example.ela.ui.theme.*
 import java.time.LocalDate
 import java.time.YearMonth
@@ -142,10 +143,10 @@ fun CycleCalendar(
                         }
 
                         val textColor = when {
-                            isToday -> Color.White
-                            isMenstruation -> MenstrualColor
-                            isFertile -> FollicularColor
-                            isPms -> TpmColor
+                            isToday -> MaterialTheme.colorScheme.onPrimary
+                            isMenstruation -> phaseOnSurfaceColor(CyclePhase.MENSTRUAL)
+                            isFertile -> phaseOnSurfaceColor(CyclePhase.FOLLICULAR)
+                            isPms -> phaseOnSurfaceColor(CyclePhase.TPM)
                             else -> MaterialTheme.colorScheme.onSurface
                         }
 

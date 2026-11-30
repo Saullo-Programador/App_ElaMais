@@ -21,8 +21,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -181,9 +181,9 @@ fun HomeContent(
                     ),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 3.dp),
                     text = "Ver cuidados recomendados ❤️",
-                    textColor = Color.White,
+                    textColor = MaterialTheme.colorScheme.onPrimary,
                     icon = Icons.Default.Spa,
-                    iconColor = Color.White
+                    iconColor = MaterialTheme.colorScheme.onPrimary
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -385,7 +385,7 @@ private fun CurrentCycleHeroCard(
                             onClick = onPeriodStarted,
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = Color.White
+                                contentColor = MaterialTheme.colorScheme.onPrimary
                             ),
                             shape = RoundedCornerShape(50),
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
@@ -417,7 +417,9 @@ private fun CycleAlertBanner(info: CycleInfo) {
         info.isFertileWindow -> FollicularColor.copy(alpha = 0.14f)
         else -> MaterialTheme.colorScheme.surfaceVariant
     }
-    val accentColor = if (info.isPms) TpmColor else FollicularColor
+    val accentColor = phaseOnSurfaceColor(
+        if (info.isPms) CyclePhase.TPM else CyclePhase.FOLLICULAR
+    )
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -493,7 +495,7 @@ private fun DailyTipCard(
                 Icon(
                     imageVector = Icons.Outlined.Lightbulb,
                     contentDescription = null,
-                    tint = Amber500,
+                    tint = themeColor(Amber800, Amber300),
                     modifier = Modifier.size(22.dp)
                 )
             }
@@ -587,7 +589,7 @@ fun EmptyView(onOpenCycleConfig: () -> Unit = {}) {
                     shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = Color.White
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     )
                 ) {
                     Text(

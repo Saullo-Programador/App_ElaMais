@@ -40,12 +40,16 @@ import com.example.ela.ui.components.ButtonComponent
 import com.example.ela.ui.components.ElaSurfaceCard
 import com.example.ela.ui.components.InputComponent
 import com.example.ela.ui.components.LoadingView
-import com.example.ela.ui.theme.Amber500
-import com.example.ela.ui.theme.Coral600
+import com.example.ela.ui.theme.Amber300
+import com.example.ela.ui.theme.Amber800
+import com.example.ela.ui.theme.Coral300
+import com.example.ela.ui.theme.Coral700
 import com.example.ela.ui.theme.ElaTheme
-import com.example.ela.ui.theme.Lavender600
-import com.example.ela.ui.theme.Rose600
-import com.example.ela.ui.theme.Sage600
+import com.example.ela.ui.theme.Lavender300
+import com.example.ela.ui.theme.Lavender700
+import com.example.ela.ui.theme.Rose300
+import com.example.ela.ui.theme.Rose700
+import com.example.ela.ui.theme.themeColor
 import com.example.ela.viewmodel.ReminderViewModel
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -59,10 +63,10 @@ sealed interface TimelineItem {
 @Composable
 fun getReminderTypeColor(type: String): Color {
     return when (type) {
-        "Medicação" -> Rose600
-        "Consulta" -> Lavender600
-        "Exame" -> Coral600
-        "Geral" -> Amber500
+        "Medicação" -> themeColor(Rose700, Rose300)
+        "Consulta" -> themeColor(Lavender700, Lavender300)
+        "Exame" -> themeColor(Coral700, Coral300)
+        "Geral" -> themeColor(Amber800, Amber300)
         else -> MaterialTheme.colorScheme.primary
     }
 }
@@ -138,7 +142,7 @@ fun ReminderContent(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = Color.White,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
                 shape = RoundedCornerShape(50),
                 onClick = { showAddDialog = true },
                 icon = {
@@ -197,7 +201,7 @@ fun ReminderContent(
                         shape = RoundedCornerShape(50),
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = MaterialTheme.colorScheme.primary,
-                            selectedLabelColor = Color.White,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
                             containerColor = MaterialTheme.colorScheme.surface,
                             labelColor = MaterialTheme.colorScheme.onSurfaceVariant
                         ),
@@ -654,7 +658,6 @@ fun AddReminderModal(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 ButtonComponent(
-                    textColor = Color.White,
                     text = "Selecionar Data e Hora",
                     onClick = { showDatePicker = true },
                 )
@@ -677,7 +680,6 @@ fun AddReminderModal(
 
                 ButtonComponent(
                     text = "Salvar",
-                    textColor = Color.White,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary,
                         disabledContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)

@@ -95,10 +95,10 @@ fun CareContent(
     onToggle: (CareAction) -> Unit,
     onSave: (CareAction) -> Unit
 ) {
-    val phaseColor = getPhaseColor(phase)
+    val phaseColor = phaseSolidColor(phase)
     val gradientColors = listOf(
-        phaseColor.copy(alpha = 0.90f),
-        MaterialTheme.colorScheme.primary.copy(alpha = 0.78f)
+        phaseColor,
+        primarySolidColor()
     )
 
     var showAddDialog by remember { mutableStateOf(false) }
@@ -318,7 +318,7 @@ fun CareContent(
                 .padding(16.dp),
             shape = CircleShape,
             containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = Color.White
+            contentColor = MaterialTheme.colorScheme.onPrimary
         ) {
             Icon(Icons.Default.Add, contentDescription = "Adicionar novos Cuidados")
         }

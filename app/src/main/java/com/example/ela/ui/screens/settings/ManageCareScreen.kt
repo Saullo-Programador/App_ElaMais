@@ -116,7 +116,7 @@ fun ManageCareScreen(
                     showEditor = true
                 },
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = Color.White
+                contentColor = MaterialTheme.colorScheme.onPrimary
             ) {
                 Icon(Icons.Default.Add, contentDescription = "Adicionar Cuidado")
             }
@@ -508,7 +508,6 @@ fun CareActionEditorBottomSheet(
 
                 ButtonComponent(
                     text = "Salvar",
-                    textColor = Color.White,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary
                     ),

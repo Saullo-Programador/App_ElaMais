@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.ela.ui.theme.ElaTheme
 
 @Composable
 fun ButtonComponent(
@@ -90,28 +91,30 @@ fun ButtonComponent(
 @Preview(showBackground = true)
 @Composable
 fun ButtonComponentPreview() {
-    Column (
-        modifier = Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        // Botão padrão
-        ButtonComponent(
-            text = "Salvar",
-            onClick = {}
-        )
+    ElaTheme {
+        Column (
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Botão padrão
+            ButtonComponent(
+                text = "Salvar",
+                onClick = {}
+            )
 
-        // Botão com ícone
-        ButtonComponent(
-            text = "Enviar E-mail",
-            icon = Icons.AutoMirrored.Filled.Send,
-            onClick = {}
-        )
+            // Botão com ícone
+            ButtonComponent(
+                text = "Enviar E-mail",
+                icon = Icons.AutoMirrored.Filled.Send,
+                onClick = {}
+            )
 
-        // Botão carregando
-        ButtonComponent(
-            text = "Carregando",
-            loading = true,
-            onClick = {}
-        )
+            // Botão carregando
+            ButtonComponent(
+                text = "Carregando",
+                loading = true,
+                onClick = {}
+            )
+        }
     }
 }

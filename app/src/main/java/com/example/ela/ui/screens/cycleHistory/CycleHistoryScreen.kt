@@ -341,7 +341,7 @@ fun CycleRecordItem(
                     modifier = Modifier
                         .size(28.dp)
                         .clip(CircleShape)
-                        .background(SuccessGreen),
+                        .background(Sage700),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -448,7 +448,7 @@ fun EmptyHistoryView(onAddClick: () -> Unit) {
                     shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                 ) {
-                    Text("Adicionar Registro", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text("Adicionar Registro", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
                 }
             }
         }

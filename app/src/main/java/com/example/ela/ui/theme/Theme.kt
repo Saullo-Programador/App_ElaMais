@@ -50,8 +50,8 @@ private val DarkColorScheme = darkColorScheme(
     onErrorContainer = BlushCard,
 
     // Bordas
-    outline = Color(0xFF6E4E5E),
-    outlineVariant = Color(0xFF472E3B),
+    outline = Color(0xFFA07C8E),
+    outlineVariant = Color(0xFF7D5A6B),
 
     // Superfície inversa
     inverseSurface = Color(0xFFFAF0F4),
@@ -80,7 +80,7 @@ private val LightColorScheme = lightColorScheme(
     onSecondaryContainer = Lavender900,
 
     // Terciária
-    tertiary = Amber500,
+    tertiary = Amber700,
     onTertiary = Color.White,
     tertiaryContainer = Amber100,
     onTertiaryContainer = Amber900,
@@ -103,8 +103,8 @@ private val LightColorScheme = lightColorScheme(
     onErrorContainer = PlumInk,
 
     // Bordas
-    outline = Color(0xFFD6B4C4),
-    outlineVariant = BlushBorder,
+    outline = Color(0xFFB07C96),
+    outlineVariant = Color(0xFFE9C7D7),
 
     // Superfície inversa
     inverseSurface = PlumInk,

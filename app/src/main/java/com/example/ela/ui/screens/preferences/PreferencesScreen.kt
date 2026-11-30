@@ -148,7 +148,6 @@ fun PreferencesContent(
 
                     ButtonComponent(
                         text = "Salvar Preferências",
-                        textColor = Color.White,
                         onClick = {
                             onSavePreferences(
                                 Preferences(

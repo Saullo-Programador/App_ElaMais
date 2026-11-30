@@ -93,3 +93,6 @@ val FollicularColor = Color(0xFFA855F7)
 val OvulationColor = Color(0xFFF59E0B)
 val LutealColor = Color(0xFFEC4899)
 val TpmColor = Color(0xFFD97706)
+
+// Versão profunda da fase lútea para texto/ícones e fundos com conteúdo claro
+val LutealDeep = Color(0xFFBE185D)
