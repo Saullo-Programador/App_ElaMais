@@ -34,16 +34,19 @@ import com.example.ela.ui.theme.ElaTheme
 @Composable
 fun ButtonComponent(
     text: String,
-    textStyle: TextStyle = MaterialTheme.typography.titleMedium ,
+    textStyle: TextStyle = MaterialTheme.typography.titleMedium,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     loading: Boolean = false,
-    colors: ButtonColors = ButtonDefaults.buttonColors(),
-    textColor: Color = MaterialTheme.colorScheme.onPrimary,
+    colors: ButtonColors = ButtonDefaults.buttonColors(
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary
+    ),
+    textColor: Color = Color.White,
     elevation: ButtonElevation? = null,
     icon: ImageVector? = null,
-    iconColor: Color = MaterialTheme.colorScheme.onPrimary,
+    iconColor: Color = Color.White,
     shape: Shape = RoundedCornerShape(12.dp)
 ) {
     Button(
@@ -92,6 +95,40 @@ fun ButtonComponent(
 @Composable
 fun ButtonComponentPreview() {
     ElaTheme {
+        Column (
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Botão padrão
+            ButtonComponent(
+                text = "Salvar",
+                onClick = {}
+            )
+
+            // Botão com ícone
+            ButtonComponent(
+                text = "Enviar E-mail",
+                icon = Icons.AutoMirrored.Filled.Send,
+                onClick = {}
+            )
+
+            // Botão carregando
+            ButtonComponent(
+                text = "Carregando",
+                loading = true,
+                onClick = {}
+            )
+        }
+    }
+}
+
+
+@Preview(showBackground = true)
+@Composable
+fun ButtonComponentPreviewDark() {
+    ElaTheme(
+        darkTheme = true
+    ) {
         Column (
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)

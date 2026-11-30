@@ -2,7 +2,6 @@ package com.example.ela.ui.screens.auth
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -10,7 +9,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -23,7 +21,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import com.example.ela.ui.theme.Rose200
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -86,20 +83,6 @@ fun LoginScreenContent(
 
     val webClientId = stringResource(R.string.default_web_client_id)
 
-
-    val isDarkTheme = isSystemInDarkTheme()
-    val gradientColors = if (isDarkTheme) {
-        listOf(
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
-            MaterialTheme.colorScheme.surface
-        )
-    } else {
-        listOf(
-            Rose200.copy(alpha = 0.6f),
-            Color.White
-        )
-    }
-
     fun loginWithGoogle() {
         coroutineScope.launch {
             val idToken = googleAuthHelper.getIdToken(webClientId)
@@ -116,7 +99,10 @@ fun LoginScreenContent(
             .fillMaxSize()
             .background(
                 brush = Brush.verticalGradient(
-                    colors = gradientColors
+                    colors = listOf(
+                        MaterialTheme.colorScheme.background,
+                        MaterialTheme.colorScheme.surface
+                    )
                 )
             )
             .padding(horizontal = 24.dp),
@@ -276,6 +262,7 @@ fun LoginScreenContent(
             ){
                 Text(
                     text = "Não tem uma conta?",
+                    color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 TextButton(

@@ -1,5 +1,6 @@
 package com.example.ela.ui.components
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -61,10 +62,12 @@ fun InputComponent(
             shape = RoundedCornerShape(12.dp),
             singleLine = true,
             colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
                 focusedBorderColor = MaterialTheme.colorScheme.primary,
-                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline
             ),
             supportingText = {
                 if (supportingText != null) {
@@ -95,6 +98,33 @@ fun InputComponent(
 @Composable
 fun InputPreview() {
     ElaTheme {
+        Column (Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            InputComponent(
+                value = "",
+                onValueChange = {},
+                label = "E-mail",
+                placeholder = "exemplo@email.com",
+                leadingIcon = androidx.compose.material.icons.Icons.Default.Email
+            )
+            InputComponent(
+                value = "Senha incorreta",
+                onValueChange = {},
+                label = "Senha",
+                isError = true,
+                errorMessage = "A senha deve ter 6 caracteres"
+            )
+        }
+    }
+}
+@Preview(
+    showBackground = false, name = "Estados do Input",
+    backgroundColor = 0xFF000000, showSystemUi = true
+)
+@Composable
+fun InputPreviewDark() {
+    ElaTheme(
+        darkTheme = true
+    ) {
         Column (Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             InputComponent(
                 value = "",

@@ -75,7 +75,7 @@ fun SignUpScreenContent(
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
+                        MaterialTheme.colorScheme.background,
                         MaterialTheme.colorScheme.surface
                     )
                 )

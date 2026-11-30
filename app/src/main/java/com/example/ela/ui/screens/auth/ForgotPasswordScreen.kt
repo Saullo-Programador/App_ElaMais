@@ -64,31 +64,36 @@ fun ForgotPasswordContent(
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
+                        MaterialTheme.colorScheme.background,
                         MaterialTheme.colorScheme.surface
                     )
                 )
             )
             .padding(horizontal = 24.dp),
-        contentAlignment = Alignment.Center
     ) {
+
+        // Botão voltar fixado no topo esquerdo
+        IconButton(
+            onClick = onBack,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(top = 16.dp)
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Voltar",
+                tint = MaterialTheme.colorScheme.primary
+            )
+        }
+
+        // Conteúdo centralizado
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Back Button
-            Box(modifier = Modifier.fillMaxWidth()) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Voltar",
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                }
-            }
 
             // Branding Icon
             Image(
@@ -165,6 +170,20 @@ fun ForgotPasswordContent(
 @Composable
 fun ForgotPasswordPreview() {
     ElaTheme {
+        ForgotPasswordContent(
+            uiState = AuthUiState.Idle,
+            onResetPassword = { },
+            onBack = { }
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ForgotPasswordPreviewDark() {
+    ElaTheme(
+        darkTheme = true
+    ) {
         ForgotPasswordContent(
             uiState = AuthUiState.Idle,
             onResetPassword = { },

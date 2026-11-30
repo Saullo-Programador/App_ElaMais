@@ -11,58 +11,60 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    // Principal
-    primary = Color(0xFFF472B6),
-    onPrimary = Color(0xFF3A0B20),
 
-    // Container da cor principal
-    primaryContainer = Color(0xFF5C1838),
-    onPrimaryContainer = BlushCard,
+private val DarkColorScheme = darkColorScheme(
+
+    // Cor principal
+    primary = Color(0xFFF472B6),
+    onPrimary = Color(0xFF3A1626),
+
+    // Container principal
+    primaryContainer = Color(0xFF51243A),
+    onPrimaryContainer = Color(0xFFFFE4EF),
 
     // Secundária
-    secondary = Color(0xFFC084FC),
-    onSecondary = Color(0xFF2E104E),
-    secondaryContainer = Color(0xFF3B245A),
-    onSecondaryContainer = LavenderSoft,
+    secondary = Color(0xFFD8A0CE),
+    onSecondary = Color(0xFF35172F),
+    secondaryContainer = Color(0xFF45283F),
+    onSecondaryContainer = Color(0xFFF8DDEE),
 
     // Terciária
-    tertiary = Amber300,
-    onTertiary = Amber900,
+    tertiary = Color(0xFFF5C477),
+    onTertiary = Color(0xFF38230A),
     tertiaryContainer = Color(0xFF593808),
-    onTertiaryContainer = Amber100,
+    onTertiaryContainer = Color(0xFFFFE8BD),
 
-    // Fundo geral do aplicativo
-    background = WarmGray900,
+    // Fundo
+    background = Color(0xFF1A1015),
     onBackground = Color(0xFFFAF0F4),
 
-    // Superfícies / Cards
-    surface = WarmGray800,
+    // Superfícies
+    surface = Color(0xFF25171F),
     onSurface = Color(0xFFFAF0F4),
 
-    surfaceVariant = Color(0xFF33202B),
-    onSurfaceVariant = Color(0xFFD1B8C4),
+    surfaceVariant = Color(0xFF3A202E),
+    onSurfaceVariant = Color(0xFFD9BFCB),
 
     // Erros
-    error = Color(0xFFFB7185),
+    error = Color(0xFFFF8A9E),
     onError = Color(0xFF3A0B20),
     errorContainer = Color(0xFF6B1830),
-    onErrorContainer = BlushCard,
+    onErrorContainer = Color(0xFFFFD9E1),
 
     // Bordas
-    outline = Color(0xFFA07C8E),
-    outlineVariant = Color(0xFF7D5A6B),
+    outline = Color(0xFF997184),
+    outlineVariant = Color(0xFF604353),
 
     // Superfície inversa
     inverseSurface = Color(0xFFFAF0F4),
-    inverseOnSurface = WarmGray900,
+    inverseOnSurface = Color(0xFF25171F),
 
-    // Cor principal inversa
-    inversePrimary = BerryPrimary,
+    inversePrimary = Color(0xFFC81E65),
 
     surfaceTint = Color(0xFFF472B6),
-    scrim = WarmGray900
+    scrim = Color(0xFF000000)
 )
+
 
 private val LightColorScheme = lightColorScheme(
     // Principal
