@@ -12,6 +12,7 @@ import com.example.ela.ui.screens.cycle.CycleUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -48,9 +49,18 @@ class CycleViewModel @Inject constructor(
                 // Resetar marcações de cuidados ao iniciar novo ciclo
                 resetCompletedActionsUseCase()
 
+                // O Room gera o ID quando cycle.id == 0; usa o ID salvo para que
+                // cancelamentos futuros encontrem os trabalhos agendados.
+                val savedId = if (cycle.id > 0) {
+                    cycle.id
+                } else {
+                    getCycleUseCase().first()?.id?.takeIf { it > 0 }
+                        ?: System.currentTimeMillis()
+                }
+
                 // Agenda notificações para período fértil e menstruação
                 scheduleCycleNotificationsUseCase(
-                    cycleId = cycle.id.takeIf { it > 0 } ?: System.currentTimeMillis(),
+                    cycleId = savedId,
                     lastPeriodStart = cycle.lastPeriodStart,
                     cycleLength = cycle.cycleLength
                 )

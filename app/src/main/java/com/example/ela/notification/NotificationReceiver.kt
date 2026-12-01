@@ -8,6 +8,7 @@ import com.example.ela.notification.scheduler.NotificationScheduler
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -24,22 +25,28 @@ class NotificationReceiver : BroadcastReceiver() {
         val action = intent.action
         val notificationId = intent.getIntExtra("notification_id", -1)
 
-        when (action) {
-            ACTION_PERIOD_STARTED -> {
-                CoroutineScope(Dispatchers.IO).launch {
-                    saveCycleRecordUseCase(System.currentTimeMillis())
-                    notificationScheduler.cancelAllMenstruationReminders()
-                }
-            }
-            ACTION_NOT_YET -> {
-                // Apenas fecha a notificação, o que o cancelNotification já fará abaixo
-            }
+        // Fecha a notificação imediatamente após a ação do usuário
+        if (notificationId != -1) {
+            NotificationHelper(context).cancelNotification(notificationId)
         }
 
-        // Fecha a notificação após a ação
-        if (notificationId != -1) {
-            val notificationHelper = NotificationHelper(context)
-            notificationHelper.cancelNotification(notificationId)
+        // goAsync() mantém o receiver vivo enquanto a suspensão termina; sem ele o
+        // processo pode ser morto antes de salvar o registro do ciclo.
+        val pendingResult = goAsync()
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            try {
+                when (action) {
+                    ACTION_PERIOD_STARTED -> {
+                        saveCycleRecordUseCase(System.currentTimeMillis())
+                        notificationScheduler.cancelAllMenstruationReminders()
+                    }
+                    ACTION_NOT_YET -> {
+                        // Nada a fazer: a notificação já foi fechada acima.
+                    }
+                }
+            } finally {
+                pendingResult.finish()
+            }
         }
     }
 

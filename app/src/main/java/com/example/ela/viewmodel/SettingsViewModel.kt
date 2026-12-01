@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ela.domain.model.Preferences
 import com.example.ela.domain.usecase.notification.CancelNotificationsUseCase
-import com.example.ela.domain.usecase.notification.ScheduleImportantDateNotificationUseCase
+import com.example.ela.domain.usecase.notification.RescheduleNotificationsUseCase
 import com.example.ela.domain.usecase.preferences.GetPreferencesUseCase
 import com.example.ela.domain.usecase.preferences.SavePreferencesUseCase
 import com.example.ela.domain.usecase.preferences.UpdateDarkModeUseCase
@@ -23,7 +23,7 @@ class SettingsViewModel @Inject constructor(
     private val cancelNotificationsUseCase: CancelNotificationsUseCase,
     private val getPreferencesUseCase: GetPreferencesUseCase,
     private val savePreferencesUseCase: SavePreferencesUseCase,
-    private val scheduleImportantDateNotificationUseCase: ScheduleImportantDateNotificationUseCase,
+    private val rescheduleNotificationsUseCase: RescheduleNotificationsUseCase,
     private val updateDarkModeUseCase: UpdateDarkModeUseCase
 ) : ViewModel() {
 
@@ -108,19 +108,14 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    private fun saveAndReschedule(preferences: Preferences){
-        viewModelScope.launch {
-            // 1. Salva no Banco/Datastore
-            savePreferencesUseCase(preferences)
+    private suspend fun saveAndReschedule(preferences: Preferences) {
+        // 1. Salva no Banco/Datastore
+        savePreferencesUseCase(preferences)
 
-            // 2. Se desativou, cancela tudo. Se ativou ou mudou horário, reagenda
-            if (preferences.notificationsEnabled) {
-                cancelNotificationsUseCase.cancelAllNotifications()
-                scheduleImportantDateNotificationUseCase
-            }else{
-                cancelNotificationsUseCase.cancelAllNotifications()
-
-            }
+        // 2. Se desativou, cancela tudo. Se ativou ou mudou horário/frequência, reagenda.
+        cancelNotificationsUseCase.cancelAllNotifications()
+        if (preferences.notificationsEnabled) {
+            rescheduleNotificationsUseCase()
         }
     }
 

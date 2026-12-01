@@ -11,6 +11,7 @@ import com.example.ela.ui.screens.importantDate.ImportantDateUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -38,9 +39,19 @@ class ImportantDateViewModel @Inject constructor(
         viewModelScope.launch {
             saveImportantDateUseCase(date)
 
+            // O Room gera o ID quando date.id == 0. Busca o registro salvo para agendar
+            // com o mesmo ID usado em edições/exclusões posteriores.
+            val savedId = if (date.id > 0) {
+                date.id
+            } else {
+                getImportantDatesUseCase().first()
+                    .firstOrNull { it.title == date.title && it.date == date.date }?.id
+                    ?: System.currentTimeMillis()
+            }
+
             // Agenda notificações para a data importante
             scheduleImportantDateNotificationUseCase(
-                dateId = date.id.takeIf { it > 0 } ?: System.currentTimeMillis(),
+                dateId = savedId,
                 title = date.title,
                 dateMillis = date.date
             )

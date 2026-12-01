@@ -23,6 +23,7 @@ class NotificationWorker @AssistedInject constructor(
         const val KEY_TITLE = "title"
         const val KEY_MESSAGE = "message"
         const val KEY_TYPE = "type"
+        const val KEY_OWNER_ID = "owner_id"
     }
 
     override suspend fun doWork(): Result {
@@ -36,8 +37,10 @@ class NotificationWorker @AssistedInject constructor(
         val message = inputData.getString(KEY_MESSAGE) ?: return Result.failure()
         val type = inputData.getString(KEY_TYPE) ?: return Result.failure()
 
+        val ownerId = inputData.getLong(KEY_OWNER_ID, -1L)
+
         val notificationHelper = NotificationHelper(applicationContext)
-        notificationHelper.showNotification(notificationId, title, message, type)
+        notificationHelper.showNotification(notificationId, title, message, type, ownerId)
 
         return Result.success()
     }

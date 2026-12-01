@@ -22,6 +22,9 @@ class NotificationHelper(private val context: Context) {
         const val NOTIFICATION_TYPE_FERTILE_WINDOW = "fertile_window"
         const val NOTIFICATION_TYPE_MENSTRUATION = "menstruation"
         const val NOTIFICATION_TYPE_PERIOD_CHECK = "period_check"
+
+        private const val EXTRA_TYPE = "notification_type"
+        private const val EXTRA_OWNER_ID = "notification_owner_id"
     }
 
     init {
@@ -49,11 +52,12 @@ class NotificationHelper(private val context: Context) {
         notificationId: Int,
         title: String,
         message: String,
-        type: String
+        type: String,
+        ownerId: Long = -1L
     ) {
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            putExtra("notification_type", type)
+            putExtra(EXTRA_TYPE, type)
         }
 
         val pendingIntent = PendingIntent.getActivity(
@@ -63,14 +67,20 @@ class NotificationHelper(private val context: Context) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val extras = android.os.Bundle().apply {
+            putString(EXTRA_TYPE, type)
+            putLong(EXTRA_OWNER_ID, ownerId)
+        }
+
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(title)
             .setContentText(message)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(pendingIntent)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .addExtras(extras)
 
         // Adiciona botões se for verificação de menstruação
         if (type == NOTIFICATION_TYPE_PERIOD_CHECK) {
@@ -107,5 +117,27 @@ class NotificationHelper(private val context: Context) {
     fun cancelNotification(notificationId: Int) {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.cancel(notificationId)
+    }
+
+    /** Cancela notificações já exibidas, opcionalmente filtrando pelo registro de origem. */
+    fun cancelNotificationsOfType(type: String, ownerId: Long? = null) {
+        val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            ?: return
+
+        notificationManager.activeNotifications.forEach { statusBarNotification ->
+            val extras = statusBarNotification.notification.extras ?: return@forEach
+            val matchesType = extras.getString(EXTRA_TYPE) == type
+            val matchesOwner = ownerId == null || extras.getLong(EXTRA_OWNER_ID, -1L) == ownerId
+            if (matchesType && matchesOwner) {
+                notificationManager.cancel(statusBarNotification.tag, statusBarNotification.id)
+            }
+        }
+    }
+
+    /** Cancela todas as notificações já exibidas pelo app. */
+    fun cancelAllNotifications() {
+        val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            ?: return
+        notificationManager.cancelAll()
     }
 }

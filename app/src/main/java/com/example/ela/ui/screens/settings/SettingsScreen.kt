@@ -25,7 +25,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
 import com.example.ela.ui.theme.ElaTheme
 import com.example.ela.viewmodel.SettingsViewModel
@@ -141,6 +146,10 @@ fun SettingsContent(
 ) {
 
     val scrollState = rememberScrollState()
+    val context = LocalContext.current
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { }
 
     // Controle do Snackbar
 
@@ -266,7 +275,16 @@ fun SettingsContent(
                     title = "Ativar Notificações",
                     description = "Lembretes de datas importantes e ciclo",
                     checked = uiState.preferences.notificationsEnabled,
-                    onCheckedChange = onToggleNotifications
+                    onCheckedChange = { enabled ->
+                        if (enabled &&
+                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+                            PackageManager.PERMISSION_GRANTED
+                        ) {
+                            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        }
+                        onToggleNotifications(enabled)
+                    }
                 )
 
 

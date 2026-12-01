@@ -2,7 +2,7 @@ package com.example.ela.viewmodel
 
 import com.example.ela.domain.model.Preferences
 import com.example.ela.domain.usecase.notification.CancelNotificationsUseCase
-import com.example.ela.domain.usecase.notification.ScheduleImportantDateNotificationUseCase
+import com.example.ela.domain.usecase.notification.RescheduleNotificationsUseCase
 import com.example.ela.domain.usecase.preferences.GetPreferencesUseCase
 import com.example.ela.domain.usecase.preferences.SavePreferencesUseCase
 import com.example.ela.domain.usecase.preferences.UpdateDarkModeUseCase
@@ -34,7 +34,7 @@ class SettingsViewModelTest {
     private val cancelNotificationsUseCase = mockk<CancelNotificationsUseCase>(relaxed = true)
     private val getPreferencesUseCase = mockk<GetPreferencesUseCase>()
     private val savePreferencesUseCase = mockk<SavePreferencesUseCase>()
-    private val scheduleImportantDateNotificationUseCase = mockk<ScheduleImportantDateNotificationUseCase>(relaxed = true)
+    private val rescheduleNotificationsUseCase = mockk<RescheduleNotificationsUseCase>(relaxed = true)
     private val updateDarkModeUseCase = mockk<UpdateDarkModeUseCase>()
 
     private val testDispatcher = StandardTestDispatcher()
@@ -58,7 +58,7 @@ class SettingsViewModelTest {
         cancelNotificationsUseCase,
         getPreferencesUseCase,
         savePreferencesUseCase,
-        scheduleImportantDateNotificationUseCase,
+        rescheduleNotificationsUseCase,
         updateDarkModeUseCase
     )
 
@@ -94,6 +94,28 @@ class SettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify(exactly = 1) { cancelNotificationsUseCase.cancelAllNotifications() }
+    }
+
+    @Test
+    fun `ativar notificacoes deve reagendar todas`() = runTest {
+        val viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.toggleNotifications(true)
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { rescheduleNotificationsUseCase() }
+    }
+
+    @Test
+    fun `desativar notificacoes nao deve reagendar`() = runTest {
+        val viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.toggleNotifications(false)
+        advanceUntilIdle()
+
+        coVerify(exactly = 0) { rescheduleNotificationsUseCase() }
     }
 
     @Test
