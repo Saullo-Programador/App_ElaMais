@@ -69,15 +69,15 @@ fun ForgotPasswordContent(
                     )
                 )
             )
-            .padding(horizontal = 24.dp),
+            .padding(24.dp,),
     ) {
 
         // Botão voltar fixado no topo esquerdo
         IconButton(
-            onClick = onBack,
+            onClick = { onBack() },
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(top = 16.dp)
+                .padding(top = 10.dp)
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
