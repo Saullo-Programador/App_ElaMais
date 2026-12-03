@@ -30,6 +30,9 @@ sealed class Screen(val route: String) {
     @Serializable
     object Reminder : Screen("reminder")
     @Serializable
+    object Profile : Screen("profile")
+
+    @Serializable
     object Settings : Screen("settings")
     @Serializable
     object Preferences : Screen("preferences")

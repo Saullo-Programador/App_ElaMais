@@ -2,6 +2,7 @@ package com.example.ela.ui.screens.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.ela.domain.model.User
 import com.example.ela.domain.usecase.auth.GetCurrentUserUseCase
 import com.example.ela.domain.usecase.auth.GoogleLoginUseCase
 import com.example.ela.domain.usecase.auth.LoginUseCase
@@ -25,6 +26,9 @@ class AuthViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow<AuthUiState>(AuthUiState.Idle)
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
+
+    val currentUser: User?
+        get() = getCurrentUserUseCase()
 
     fun resetPassword(email: String) {
         viewModelScope.launch {

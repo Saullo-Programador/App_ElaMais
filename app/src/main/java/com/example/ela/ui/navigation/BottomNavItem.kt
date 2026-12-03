@@ -5,12 +5,12 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.ui.graphics.vector.ImageVector
 
 data class BottomNavItem(
@@ -50,9 +50,9 @@ val bottomNavItems = listOf(
     ),
 
     BottomNavItem(
-        label = "Config",
-        icon = Icons.Outlined.Settings,
-        selectedIcon = Icons.Filled.Settings,
-        route = Screen.Settings.route
+        label = "Perfil",
+        icon = Icons.Outlined.Person,
+        selectedIcon = Icons.Filled.Person,
+        route = Screen.Profile.route
     )
 )

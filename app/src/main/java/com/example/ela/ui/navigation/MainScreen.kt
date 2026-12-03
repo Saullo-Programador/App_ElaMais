@@ -27,6 +27,7 @@ import com.example.ela.ui.screens.cycle.CycleScreen
 import com.example.ela.ui.screens.cycleHistory.CycleHistoryScreen
 import com.example.ela.ui.screens.home.HomeScreen
 import com.example.ela.ui.screens.preferences.PreferencesScreen
+import com.example.ela.ui.screens.profile.ProfileScreen
 import com.example.ela.ui.screens.reminder.ReminderScreen
 import com.example.ela.ui.screens.settings.CoupleSharingScreen
 import com.example.ela.ui.screens.settings.SettingsScreen
@@ -48,7 +49,8 @@ fun MainScreen() {
     val startDestination = Screen.Splash.route
 
 
-    val showBottomBar = (currentRoute != Screen.Preferences.route) &&
+    val showBottomBar = (currentRoute != Screen.Settings.route) &&
+            (currentRoute != Screen.Preferences.route) &&
             (currentRoute != Screen.ManageCare.route) &&
             (currentRoute != Screen.CycleHistory.route) &&
             (currentRoute != Screen.CoupleSharing.route) &&
@@ -180,9 +182,22 @@ fun MainScreen() {
                 ReminderScreen()
             }
 
+            // 👤 PROFILE
+            composable(Screen.Profile.route) {
+                ProfileScreen(
+                    authViewModel = authViewModel,
+                    onOpenSettings = {
+                        navController.navigate(Screen.Settings.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
             // ⚙️ SETTINGS
             composable(Screen.Settings.route) {
                 SettingsScreen(
+                    onBack = { navController.popBackStack() },
                     onClickPreferences = {
                         navController.navigate(Screen.Preferences.route)
                     },
