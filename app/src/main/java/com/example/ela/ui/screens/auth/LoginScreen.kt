@@ -42,7 +42,7 @@ import androidx.compose.ui.res.stringResource
 @Composable
 fun LoginScreen(
     navController: NavController,
-    viewModel: LoginViewModel = hiltViewModel(),
+    viewModel: AuthViewModel = hiltViewModel(),
     onSignup: () -> Unit,
     onForgotPassword: () -> Unit
 ) {

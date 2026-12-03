@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SignUpScreen(
     navController: NavController,
-    viewModel: LoginViewModel = hiltViewModel(),
+    viewModel: AuthViewModel = hiltViewModel(),
     onLogin: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()

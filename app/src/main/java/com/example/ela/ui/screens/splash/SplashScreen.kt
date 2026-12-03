@@ -23,14 +23,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.ela.R
 import com.example.ela.ui.navigation.Screen
-import com.example.ela.ui.screens.auth.LoginViewModel
+import com.example.ela.ui.screens.auth.AuthViewModel
 import com.example.ela.ui.theme.ElaTheme
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun SplashScreen(
     navController: NavController,
-    authViewModel: LoginViewModel = hiltViewModel()
+    authViewModel: AuthViewModel = hiltViewModel()
 ) {
     val isAuthenticated = authViewModel.isUserAuthenticated()
     SplashScreenContent(

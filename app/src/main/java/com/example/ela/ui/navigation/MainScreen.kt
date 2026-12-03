@@ -11,6 +11,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
@@ -18,7 +19,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.example.ela.domain.model.CyclePhase
 import com.example.ela.ui.screens.auth.LoginScreen
-import com.example.ela.ui.screens.auth.LoginViewModel
+import com.example.ela.ui.screens.auth.AuthViewModel
 import com.example.ela.ui.screens.auth.SignUpScreen
 import com.example.ela.ui.screens.care.CareScreen
 import com.example.ela.ui.screens.settings.ManageCareScreen
@@ -37,7 +38,7 @@ import com.example.ela.viewmodel.HomeViewModel
 fun MainScreen() {
     val navController = rememberNavController()
     val homeViewModel: HomeViewModel = hiltViewModel()
-    val authViewModel: LoginViewModel = hiltViewModel()
+    val authViewModel: AuthViewModel = hiltViewModel()
     val homeState by homeViewModel.state.collectAsState()
     val currentPhase = homeState.cycleInfo?.currentPhase ?: CyclePhase.FOLLICULAR
 
@@ -89,9 +90,10 @@ fun MainScreen() {
                     onSignup = {
                         navController.navigate(Screen.Signup.route)
                     },
-                ) {
-                    navController.navigate(Screen.ForgotPassword.route)
-                }
+                    onForgotPassword = {
+                        navController.navigate(Screen.ForgotPassword.route)
+                    }
+                )
             }
             composable(Screen.Signup.route) {
                 SignUpScreen(
@@ -192,7 +194,8 @@ fun MainScreen() {
                     },
                     onClickCoupleSharing = {
                         navController.navigate(Screen.CoupleSharing.route)
-                    }
+                    },
+                    navController = navController
                 )
             }
 

@@ -48,7 +48,7 @@ class LoginViewModelTest {
 
         coEvery { loginUseCase(email, password) } returns Result.success(user)
 
-        val viewModel = LoginViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
+        val viewModel = AuthViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
 
         // When
         viewModel.login(email, password)
@@ -67,7 +67,7 @@ class LoginViewModelTest {
 
         coEvery { loginUseCase(email, password) } returns Result.failure(Exception(errorMessage))
 
-        val viewModel = LoginViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
+        val viewModel = AuthViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
 
         // When
         viewModel.login(email, password)
@@ -88,7 +88,7 @@ class LoginViewModelTest {
 
         coEvery { signupUseCase(email, password) } returns Result.success(user)
 
-        val viewModel = LoginViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
+        val viewModel = AuthViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
 
         // When
         viewModel.signup(email, password)
@@ -107,7 +107,7 @@ class LoginViewModelTest {
 
         coEvery { signupUseCase(email, password) } returns Result.failure(Exception(errorMessage))
 
-        val viewModel = LoginViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
+        val viewModel = AuthViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
 
         // When
         viewModel.signup(email, password)
@@ -125,7 +125,7 @@ class LoginViewModelTest {
         val user = User("uid123", "test@email.com", "Test User")
         every { getCurrentUserUseCase() } returns user
 
-        val viewModel = LoginViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
+        val viewModel = AuthViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
 
         // When & Then
         assertEquals(true, viewModel.isUserAuthenticated())
@@ -136,7 +136,7 @@ class LoginViewModelTest {
         // Given
         every { getCurrentUserUseCase() } returns null
 
-        val viewModel = LoginViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
+        val viewModel = AuthViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
 
         // When & Then
         assertEquals(false, viewModel.isUserAuthenticated())
@@ -150,7 +150,7 @@ class LoginViewModelTest {
 
         coEvery { googleLoginUseCase(idToken) } returns Result.success(user)
 
-        val viewModel = LoginViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
+        val viewModel = AuthViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
 
         // When
         viewModel.loginWithGoogle(idToken)
@@ -168,7 +168,7 @@ class LoginViewModelTest {
 
         coEvery { googleLoginUseCase(idToken) } returns Result.failure(Exception(errorMessage))
 
-        val viewModel = LoginViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
+        val viewModel = AuthViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
 
         // When
         viewModel.loginWithGoogle(idToken)
@@ -178,5 +178,18 @@ class LoginViewModelTest {
         val state = viewModel.uiState.value
         assert(state is AuthUiState.Error)
         assertEquals(errorMessage, (state as AuthUiState.Error).message)
+    }
+
+    @Test
+    fun `clearAuthState should reset state to Idle after reset password`() = runTest {
+        val viewModel = AuthViewModel(loginUseCase, signupUseCase, googleLoginUseCase, logoutUseCase, getCurrentUserUseCase)
+
+        viewModel.resetPassword("test@email.com")
+        advanceUntilIdle()
+        assertEquals(AuthUiState.Success, viewModel.uiState.value)
+
+        viewModel.clearAuthState()
+
+        assertEquals(AuthUiState.Idle, viewModel.uiState.value)
     }
 }

@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class LoginViewModel @Inject constructor(
+class AuthViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase,
     private val signupUseCase: SignupUseCase,
     private val googleLoginUseCase: GoogleLoginUseCase,
@@ -38,6 +38,10 @@ class LoginViewModel @Inject constructor(
                 _uiState.value = AuthUiState.Error(e.message ?: "Erro ao enviar e-mail de recuperação")
             }
         }
+    }
+
+    fun clearAuthState() {
+        _uiState.value = AuthUiState.Idle
     }
 
     fun login(email: String, password: String) {
@@ -78,8 +82,13 @@ class LoginViewModel @Inject constructor(
 
     fun logout() {
         viewModelScope.launch {
-            logoutUseCase()
-            _uiState.value = AuthUiState.Idle
+            _uiState.value = AuthUiState.Loading
+            val result = logoutUseCase()
+            if (result.isSuccess) {
+                _uiState.value = AuthUiState.Success
+            } else {
+                _uiState.value = AuthUiState.Error(result.exceptionOrNull()?.message?: "Erro ao fazer o logout")
+            }
         }
     }
 

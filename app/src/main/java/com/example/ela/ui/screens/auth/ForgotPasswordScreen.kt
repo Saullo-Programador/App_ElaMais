@@ -8,9 +8,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,8 +21,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavController
 import com.example.ela.R
+import com.example.ela.ui.navigation.Screen
 import com.example.ela.ui.components.ButtonComponent
 import com.example.ela.ui.components.InputComponent
 import com.example.ela.ui.theme.ElaTheme
@@ -32,7 +32,7 @@ import com.example.ela.ui.theme.ElaTheme
 @Composable
 fun ForgotPasswordScreen(
     navController: NavController,
-    viewModel: LoginViewModel
+    viewModel: AuthViewModel
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -46,7 +46,17 @@ fun ForgotPasswordScreen(
     ForgotPasswordContent(
         uiState = uiState,
         onResetPassword = { email -> viewModel.resetPassword(email) },
-        onBack = { navController.popBackStack() }
+        onBack = {
+            // Limpa o estado de sucesso do reset para que a tela de login não
+            // redirecione automaticamente ao voltar.
+            viewModel.clearAuthState()
+
+            if (!navController.popBackStack()) {
+                navController.navigate(Screen.Login.route) {
+                    popUpTo(Screen.ForgotPassword.route) { inclusive = true }
+                }
+            }
+        }
     )
 }
 
@@ -71,20 +81,6 @@ fun ForgotPasswordContent(
             )
             .padding(24.dp,),
     ) {
-
-        // Botão voltar fixado no topo esquerdo
-        IconButton(
-            onClick = { onBack() },
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(top = 10.dp)
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Voltar",
-                tint = MaterialTheme.colorScheme.primary
-            )
-        }
 
         // Conteúdo centralizado
         Column(
@@ -162,6 +158,21 @@ fun ForgotPasswordContent(
                     fontWeight = FontWeight.Medium
                 )
             }
+        }
+
+        // Botão voltar fixado no topo esquerdo, acima do conteúdo rolável.
+        IconButton(
+            onClick = onBack,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(top = 10.dp)
+                .zIndex(1f)
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Voltar",
+                tint = MaterialTheme.colorScheme.primary
+            )
         }
     }
 }

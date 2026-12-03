@@ -36,19 +36,33 @@ import com.example.ela.ui.theme.ElaTheme
 import com.example.ela.viewmodel.SettingsViewModel
 import kotlinx.coroutines.launch
 import androidx.core.net.toUri
+import androidx.navigation.NavController
+import com.example.ela.ui.screens.auth.AuthUiState
+import com.example.ela.ui.screens.auth.AuthViewModel
 
 
 @Composable
 fun SettingsScreen(
+    navController: NavController,
     viewModel: SettingsViewModel = hiltViewModel(),
+    authViewModel: AuthViewModel = hiltViewModel(),
     onClickPreferences: () -> Unit,
     onClickManageCare: () -> Unit,
     onClickCoupleSharing: () -> Unit,
     onClickCycleHistory: () -> Unit
 ) {
     val context = LocalContext.current
+    val uiStateAuth by authViewModel.uiState.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(uiStateAuth) {
+        if (uiStateAuth is AuthUiState.Success) {
+            navController.navigate("login") {
+                popUpTo("login") { inclusive = true }
+            }
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -118,7 +132,8 @@ fun SettingsScreen(
                     putExtra(Intent.EXTRA_SUBJECT, "Sugestão ou Feedback - Ela+")
                 }
                 context.startActivity(intent)
-            }
+            },
+            onLogout = {authViewModel.logout()}
         )
     }
 }
@@ -142,7 +157,8 @@ fun SettingsContent(
     onClickManageCare: () -> Unit = {},
     onClickCycleHistory: () -> Unit = {},
     onClickCoupleSharing: () -> Unit = {},
-    openEmail: () -> Unit = {}
+    openEmail: () -> Unit = {},
+    onLogout: () -> Unit = {}
 ) {
 
     val scrollState = rememberScrollState()
@@ -542,13 +558,7 @@ fun SettingsContent(
             OutlinedButton(
 
                 onClick = {
-
-                    scope.launch {
-
-                        snackbarHostState.showSnackbar(
-                            message = "A função de sair da conta ainda não foi implementada."
-                        )
-                    }
+                    onLogout()
                 },
 
                 modifier = Modifier.fillMaxWidth(),
